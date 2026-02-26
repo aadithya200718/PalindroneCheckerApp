@@ -1,38 +1,15 @@
-import java.util.Scanner;
-
-public class PalindromeCheckerApp1 {
-
-    public static boolean isPalindrome(String str) {
-        // Remove spaces and convert to lowercase
-        str = str.replaceAll("\\s+", "").toLowerCase();
-
-        int left = 0;
-        int right = str.length() - 1;
-
-        while (left < right) {
-            if (str.charAt(left) != str.charAt(right)) {
-                return false;
-            }
-            left++;
-            right--;
-        }
-
-        return true;
-    }
+public class PalindroneCheckerApp1 {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== Palindrome Checker App ===");
-        System.out.print("Enter a word or sentence: ");
-        String input = scanner.nextLine();
+        String word = "madam";
 
-        if (isPalindrome(input)) {
-            System.out.println("✅ It is a palindrome!");
+        String reversed = new StringBuilder(word).reverse().toString();
+
+        if(word.equalsIgnoreCase(reversed)) {
+            System.out.println(word + " is a Palindrome");
         } else {
-            System.out.println("❌ It is not a palindrome.");
+            System.out.println(word + " is NOT a Palindrome");
         }
-
-        scanner.close();
     }
 }
